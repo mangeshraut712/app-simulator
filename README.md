@@ -35,6 +35,8 @@ start!
 - [kubernetes quick start](./docs/quick-start/kubernetes/README.md)
 - [docker compose quick start](./docs/quick-start/docker-compose/README.md)
 
+If you cannot reach the simulation, see [Troubleshooting](./TROUBLESHOOTING.md).
+
 > [!NOTE]
 >
 > You can use the

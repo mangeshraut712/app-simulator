@@ -63,28 +63,30 @@ docker run --rm -t -i -v ${PWD}/deployments:/app/deployments -v ${PWD}:/mnt ghcr
 The last step has created a set of YAML files in the `deployments` folder of
 your current working directory.
 
-To deploy the simulation into your cluster run
+If this is your first run, create the namespace for the simulation:
+
+```shell
+kubectl create namespace app-sim
+```
+
+Deploy the simulation and check that its pods are ready:
 
 ```shell
 kubectl apply -f deployments/ --namespace app-sim
+kubectl get pods --namespace app-sim
 ```
 
-This will bring up the three services (`frontend`, `processing` and
-`virus-scanner`) and a loader (`user-1`). Run `kubectl get pods` to verify that
-all services are up and running.
-
-The loader will continuously load from the `/upload` endpoint. You can also
-reach that endpoint yourself, either by opening <http://localhost:3000/upload>
-in the browser or by running the following:
+The loader calls the frontend's `/upload` endpoint inside the cluster. To reach
+it from your browser, forward local port 3333 to the generated frontend Service
+and leave the command running:
 
 ```shell
-curl http://localhost:3333/upload
+kubectl port-forward --namespace app-sim service/frontend-ext 3333:3333
 ```
 
-> [!NOTE]
->
-> If you use [minikube](https://minikube.sigs.k8s.io/docs/) make sure to run
-> [`minikube tunnel`](https://minikube.sigs.k8s.io/docs/commands/tunnel/), which will create a route to services deployed with type LoadBalancer and sets their Ingress to their ClusterIP.
+Open <http://localhost:3333/upload> or run `curl http://localhost:3333/upload`
+in another terminal. To use Minikube's load balancer directly, see
+[Minikube shows a pending frontend address](../../../TROUBLESHOOTING.md#minikube-shows-a-pending-frontend-address).
 
 The files in `deployments/` that were generated now work independent of the
 generator. You can use them wherever you want and you can modify them to your
